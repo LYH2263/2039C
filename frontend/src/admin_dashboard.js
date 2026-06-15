@@ -1,4 +1,4 @@
-import { fetchApi } from './config.js';
+import { fetchApi, html } from './config.js';
 import { renderAdminHeader } from './admin_header.js';
 import './styles.css';
 
@@ -11,12 +11,12 @@ async function loadStats() {
         const stats = await fetchApi('/admin/stats.php');
         renderStats(stats);
     } catch (error) {
-        app.innerHTML = `<div class="container mt-4"><div class="alert alert-danger shadow-sm">${error.message}</div></div>`;
+        app.innerHTML = html`<div class="container mt-4"><div class="alert alert-danger shadow-sm">${error.message}</div></div>`;
     }
 }
 
 function renderStats(stats) {
-    app.innerHTML = `
+    app.innerHTML = html`
     <div class="container fade-in py-4">
         <div class="row mb-4">
             <div class="col-md-12">

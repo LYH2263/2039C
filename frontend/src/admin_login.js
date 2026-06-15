@@ -1,4 +1,4 @@
-import { fetchApi } from './config.js';
+import { fetchApi, html } from './config.js';
 import './styles.css';
 
 // Check if already logged in
@@ -26,7 +26,7 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
         });
         window.location.href = '/admin/index.html';
     } catch (error) {
-        alertBox.innerHTML = `<div class="alert alert-danger">${error.message}</div>`;
+        alertBox.innerHTML = html`<div class="alert alert-danger">${error.message}</div>`;
     }
 });
 

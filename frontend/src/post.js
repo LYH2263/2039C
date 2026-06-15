@@ -1,4 +1,4 @@
-import { fetchApi, formatDate } from './config.js';
+import { fetchApi, formatDate, html } from './config.js';
 import { renderHeader } from './header.js';
 
 renderHeader();
@@ -18,14 +18,14 @@ async function loadPost(id) {
         const data = await fetchApi(`/post.php?id=${id}`);
         renderPost(data);
     } catch (error) {
-        app.innerHTML = `<div class="alert alert-danger">加载失败: ${error.message}</div>`;
+        app.innerHTML = html`<div class="alert alert-danger">加载失败: ${error.message}</div>`;
     }
 }
 
 function renderPost({ post, comments }) {
     document.title = `${post.title} - 极简论坛`;
-    
-    let html = `
+
+    let s = html`
         <div class="row justify-content-center">
             <div class="col-md-10">
                 <nav aria-label="breadcrumb">
@@ -37,12 +37,12 @@ function renderPost({ post, comments }) {
 
                 <div class="card mb-4">
                     <div class="card-body">
-                        <h1 class="card-title mb-3">${escapeHtml(post.title)}</h1>
+                        <h1 class="card-title mb-3">${post.title}</h1>
                         <h6 class="card-subtitle mb-4 text-muted">
-                            作者: ${escapeHtml(post.author_name)} | 
+                            作者: ${post.author_name} | 
                             发布于: ${formatDate(post.created_at)}
                         </h6>
-                        <div class="card-text" style="white-space: pre-wrap;">${escapeHtml(post.content)}</div>
+                        <div class="card-text" style="white-space: pre-wrap;">${post.content}</div>
                     </div>
                 </div>
 
@@ -50,24 +50,24 @@ function renderPost({ post, comments }) {
     `;
 
     if (comments.length === 0) {
-        html += `<p class="text-muted mb-4">暂无评论，抢沙发！</p>`;
+        s += `<p class="text-muted mb-4">暂无评论，抢沙发！</p>`;
     } else {
         comments.forEach(comment => {
-            html += `
+            s += html`
                 <div class="card mb-3 bg-light">
                     <div class="card-body py-2">
                         <div class="d-flex justify-content-between">
-                            <strong>${escapeHtml(comment.author_name)}</strong>
+                            <strong>${comment.author_name}</strong>
                             <small class="text-muted">${formatDate(comment.created_at)}</small>
                         </div>
-                        <p class="mb-0 mt-1">${escapeHtml(comment.content)}</p>
+                        <p class="mb-0 mt-1">${comment.content}</p>
                     </div>
                 </div>
             `;
         });
     }
 
-    html += `
+    s += `
         <div class="card mt-4">
             <div class="card-header">发表评论</div>
             <div class="card-body">
@@ -87,7 +87,7 @@ function renderPost({ post, comments }) {
         </div>
     </div></div>`;
 
-    app.innerHTML = html;
+    app.innerHTML = s;
 
     document.getElementById('comment-form').addEventListener('submit', handleCommentSubmit);
 }
@@ -110,11 +110,8 @@ async function handleCommentSubmit(e) {
         // Reload page to show new comment
         window.location.reload();
     } catch (error) {
-        alertBox.innerHTML = `<div class="alert alert-danger">${error.message}</div>`;
+        alertBox.innerHTML = html`<div class="alert alert-danger">${error.message}</div>`;
     }
 }
 
-function escapeHtml(text) {
-    if (!text) return '';
-    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
+

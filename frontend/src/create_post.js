@@ -1,4 +1,4 @@
-import { fetchApi } from './config.js';
+import { fetchApi, html } from './config.js';
 import { renderHeader } from './header.js';
 
 renderHeader('create');
@@ -55,6 +55,6 @@ document.getElementById('post-form').addEventListener('submit', async (e) => {
         });
         window.location.href = `/post.html?id=${data.id}`;
     } catch (error) {
-        alertBox.innerHTML = `<div class="alert alert-danger">${error.message}</div>`;
+        alertBox.innerHTML = html`<div class="alert alert-danger">${error.message}</div>`;
     }
 });

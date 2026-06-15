@@ -1,4 +1,4 @@
-import { fetchApi } from './config.js';
+import { fetchApi, html } from './config.js';
 import { renderAdminHeader } from './admin_header.js';
 import './styles.css';
 
@@ -19,12 +19,12 @@ async function loadPost(id) {
         const data = await fetchApi(`/post.php?id=${id}`);
         renderEditForm(data.post);
     } catch (error) {
-        app.innerHTML = `<div class="container mt-5"><div class="alert alert-danger">加载失败: ${error.message}</div></div>`;
+        app.innerHTML = html`<div class="container mt-5"><div class="alert alert-danger">加载失败: ${error.message}</div></div>`;
     }
 }
 
 function renderEditForm(post) {
-    app.innerHTML = `
+    app.innerHTML = html`
     <div class="container mt-5 fade-in">
         <div class="row justify-content-center">
             <div class="col-md-8">
@@ -45,11 +45,11 @@ function renderEditForm(post) {
                         <form id="edit-form">
                             <div class="mb-4">
                                 <label for="title" class="form-label text-secondary fw-medium">标题</label>
-                                <input type="text" class="form-control form-control-lg bg-light border-0" id="title" value="${escapeHtml(post.title)}" required placeholder="请输入标题">
+                                <input type="text" class="form-control form-control-lg bg-light border-0" id="title" value="${post.title}" required placeholder="请输入标题">
                             </div>
                             <div class="mb-4">
                                 <label for="content" class="form-label text-secondary fw-medium">内容</label>
-                                <textarea class="form-control bg-light border-0" id="content" rows="12" required placeholder="请输入内容">${escapeHtml(post.content)}</textarea>
+                                <textarea class="form-control bg-light border-0" id="content" rows="12" required placeholder="请输入内容">${post.content}</textarea>
                             </div>
                             <div class="d-flex justify-content-end gap-2 mt-4">
                                 <a href="/admin/posts.html" class="btn btn-light text-muted px-4">取消</a>
@@ -89,11 +89,8 @@ async function handleUpdate(e) {
         });
         window.location.href = '/admin/posts.html';
     } catch (error) {
-        alertBox.innerHTML = `<div class="alert alert-danger">${error.message}</div>`;
+        alertBox.innerHTML = html`<div class="alert alert-danger">${error.message}</div>`;
     }
 }
 
-function escapeHtml(text) {
-    if (!text) return '';
-    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
+

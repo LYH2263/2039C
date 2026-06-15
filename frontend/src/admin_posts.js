@@ -1,4 +1,4 @@
-import { fetchApi, formatDate } from './config.js';
+import { fetchApi, formatDate, html } from './config.js';
 import { renderAdminHeader } from './admin_header.js';
 import './styles.css';
 
@@ -12,12 +12,12 @@ async function loadPosts() {
         const data = await fetchApi('/posts.php?page=1'); // TODO: Implement admin pagination if needed
         renderPosts(data.posts);
     } catch (error) {
-        app.innerHTML = `<div class="container mt-4"><div class="alert alert-danger shadow-sm">${error.message}</div></div>`;
+        app.innerHTML = html`<div class="container mt-4"><div class="alert alert-danger shadow-sm">${error.message}</div></div>`;
     }
 }
 
 function renderPosts(posts) {
-    let html = `
+    let s = `
     <div class="container fade-in py-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
@@ -47,19 +47,19 @@ function renderPosts(posts) {
     `;
     
     if (posts.length === 0) {
-        html += `<tr><td colspan="6" class="text-center py-4 text-muted">暂无帖子</td></tr>`;
+        s += `<tr><td colspan="6" class="text-center py-4 text-muted">暂无帖子</td></tr>`;
     } else {
         posts.forEach(post => {
-            html += `
+            s += html`
                 <tr>
                     <td class="ps-4 fw-bold text-muted">#${post.id}</td>
-                    <td><a href="/post.html?id=${post.id}" target="_blank" class="text-decoration-none fw-medium text-dark">${escapeHtml(post.title)}</a></td>
+                    <td><a href="/post.html?id=${post.id}" target="_blank" class="text-decoration-none fw-medium text-dark">${post.title}</a></td>
                     <td>
                         <div class="d-flex align-items-center">
                             <div class="avatar-circle me-2 bg-light text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; font-weight: bold; font-size: 14px;">
-                                ${escapeHtml(post.author_name).charAt(0).toUpperCase()}
+                                ${post.author_name ? post.author_name.charAt(0).toUpperCase() : ''}
                             </div>
-                            <span>${escapeHtml(post.author_name)}</span>
+                            <span>${post.author_name}</span>
                         </div>
                     </td>
                     <td class="text-muted small">${formatDate(post.created_at)}</td>
@@ -73,8 +73,8 @@ function renderPosts(posts) {
         });
     }
 
-    html += `</tbody></table></div></div></div></div>`;
-    app.innerHTML = html;
+    s += `</tbody></table></div></div></div></div>`;
+    app.innerHTML = s;
 
     document.querySelectorAll('.delete-btn').forEach(btn => {
         btn.addEventListener('click', async (e) => {
@@ -89,11 +89,6 @@ function renderPosts(posts) {
             }
         });
     });
-}
-
-function escapeHtml(text) {
-    if (!text) return '';
-    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 loadPosts();
