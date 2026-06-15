@@ -19,15 +19,16 @@
 
 // Database configuration
 // 数据库连接配置
-define('DB_HOST', 'db'); 
-define('DB_NAME', 'www.17speed.vip');
-define('DB_USER', 'www.17speed.vip');
-define('DB_PASS', '19821230a');
+// 支持从环境变量读取，便于测试环境切换数据库
+define('DB_HOST', getenv('DB_HOST') ?: 'db');
+define('DB_NAME', getenv('DB_NAME') ?: 'www.17speed.vip');
+define('DB_USER', getenv('DB_USER') ?: 'www.17speed.vip');
+define('DB_PASS', getenv('DB_PASS') ?: '19821230a');
 
 // Admin credentials
 // 管理员账号配置
-define('ADMIN_USER', 'admin');
-define('ADMIN_PASS', '123456');
+define('ADMIN_USER', getenv('ADMIN_USER') ?: 'admin');
+define('ADMIN_PASS', getenv('ADMIN_PASS') ?: '123456');
 
 // CORS Headers
 // 跨域资源共享配置

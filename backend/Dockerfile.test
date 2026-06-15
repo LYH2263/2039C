@@ -1,0 +1,23 @@
+FROM php:8.2-cli
+
+# 安装 mysqli 扩展
+RUN docker-php-ext-install mysqli && docker-php-ext-enable mysqli
+
+# 安装 Composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+
+# 设置工作目录
+WORKDIR /app
+
+# 复制 composer 文件先安装依赖（缓存层）
+COPY composer.json /app/
+RUN composer install --no-scripts --no-autoloader
+
+# 复制所有源代码
+COPY . /app/
+
+# 生成自动加载
+RUN composer dump-autoload
+
+# 入口点
+CMD ["php", "-S", "0.0.0.0:8080", "-t", "/app/api"]

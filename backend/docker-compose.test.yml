@@ -1,0 +1,44 @@
+services:
+  test_db:
+    image: mysql:5.7
+    container_name: forum_test_db
+    restart: no
+    environment:
+      MYSQL_DATABASE: forum_test
+      MYSQL_USER: test_user
+      MYSQL_PASSWORD: test_password
+      MYSQL_ROOT_PASSWORD: root_password_secure
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+    networks:
+      - test_net
+
+  test_runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    container_name: forum_test_runner
+    restart: no
+    depends_on:
+      test_db:
+        condition: service_healthy
+    environment:
+      - DB_HOST=test_db
+      - DB_NAME=forum_test
+      - DB_USER=root
+      - DB_PASS=root_password_secure
+      - ADMIN_USER=admin
+      - ADMIN_PASS=123456
+    working_dir: /app
+    networks:
+      - test_net
+    command: ["sh", "-c", "cd /app && php vendor/bin/phpunit --testdox"]
+
+networks:
+  test_net:
+    driver: bridge
