@@ -8,66 +8,67 @@ const urlParams = new URLSearchParams(window.location.search);
 const postId = urlParams.get('id');
 
 if (!postId) {
-    app.innerHTML = '<div class="alert alert-danger">无效的帖子ID</div>';
+  app.innerHTML = '<div class="alert alert-danger">无效的帖子ID</div>';
 } else {
-    loadPost(postId);
+  loadPost(postId);
 }
 
 async function loadPost(id) {
-    try {
-        const data = await fetchApi(`/post.php?id=${id}`);
-        renderPost(data);
-    } catch (error) {
-        app.innerHTML = html`<div class="alert alert-danger">加载失败: ${error.message}</div>`;
-    }
+  try {
+    const data = await fetchApi(`/post.php?id=${id}`);
+    renderPost(data);
+  } catch (error) {
+    app.innerHTML = html`<div class="alert alert-danger">加载失败: ${error.message}</div>`;
+  }
 }
 
 function renderPost({ post, comments }) {
-    document.title = `${post.title} - 极简论坛`;
+  document.title = `${post.title} - 极简论坛`;
 
-    let s = html`
-        <div class="row justify-content-center">
-            <div class="col-md-10">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="/">首页</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">帖子详情</li>
-                    </ol>
-                </nav>
+  let s = html`
+    <div class="row justify-content-center">
+      <div class="col-md-10">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">首页</a></li>
+            <li class="breadcrumb-item active" aria-current="page">帖子详情</li>
+          </ol>
+        </nav>
 
-                <div class="card mb-4">
-                    <div class="card-body">
-                        <h1 class="card-title mb-3">${post.title}</h1>
-                        <h6 class="card-subtitle mb-4 text-muted">
-                            作者: ${post.author_name} | 
-                            发布于: ${formatDate(post.created_at)}
-                        </h6>
-                        <div class="card-text" style="white-space: pre-wrap;">${post.content}</div>
-                    </div>
-                </div>
+        <div class="card mb-4">
+          <div class="card-body">
+            <h1 class="card-title mb-3">${post.title}</h1>
+            <h6 class="card-subtitle mb-4 text-muted">
+              作者: ${post.author_name} | 发布于: ${formatDate(post.created_at)}
+            </h6>
+            <div class="card-text" style="white-space: pre-wrap;">${post.content}</div>
+          </div>
+        </div>
 
-                <h4 class="mb-3">评论区 (${comments.length})</h4>
-    `;
+        <h4 class="mb-3">评论区 (${comments.length})</h4>
+      </div>
+    </div>
+  `;
 
-    if (comments.length === 0) {
-        s += `<p class="text-muted mb-4">暂无评论，抢沙发！</p>`;
-    } else {
-        comments.forEach(comment => {
-            s += html`
-                <div class="card mb-3 bg-light">
-                    <div class="card-body py-2">
-                        <div class="d-flex justify-content-between">
-                            <strong>${comment.author_name}</strong>
-                            <small class="text-muted">${formatDate(comment.created_at)}</small>
-                        </div>
-                        <p class="mb-0 mt-1">${comment.content}</p>
-                    </div>
-                </div>
-            `;
-        });
-    }
+  if (comments.length === 0) {
+    s += `<p class="text-muted mb-4">暂无评论，抢沙发！</p>`;
+  } else {
+    comments.forEach((comment) => {
+      s += html`
+        <div class="card mb-3 bg-light">
+          <div class="card-body py-2">
+            <div class="d-flex justify-content-between">
+              <strong>${comment.author_name}</strong>
+              <small class="text-muted">${formatDate(comment.created_at)}</small>
+            </div>
+            <p class="mb-0 mt-1">${comment.content}</p>
+          </div>
+        </div>
+      `;
+    });
+  }
 
-    s += `
+  s += `
         <div class="card mt-4">
             <div class="card-header">发表评论</div>
             <div class="card-body">
@@ -87,31 +88,29 @@ function renderPost({ post, comments }) {
         </div>
     </div></div>`;
 
-    app.innerHTML = s;
+  app.innerHTML = s;
 
-    document.getElementById('comment-form').addEventListener('submit', handleCommentSubmit);
+  document.getElementById('comment-form').addEventListener('submit', handleCommentSubmit);
 }
 
 async function handleCommentSubmit(e) {
-    e.preventDefault();
-    const nickname = document.getElementById('nickname').value.trim();
-    const content = document.getElementById('content').value.trim();
-    const alertBox = document.getElementById('alert-box');
+  e.preventDefault();
+  const nickname = document.getElementById('nickname').value.trim();
+  const content = document.getElementById('content').value.trim();
+  const alertBox = document.getElementById('alert-box');
 
-    try {
-        await fetchApi('/comments.php', {
-            method: 'POST',
-            body: JSON.stringify({
-                post_id: postId,
-                nickname,
-                content
-            })
-        });
-        // Reload page to show new comment
-        window.location.reload();
-    } catch (error) {
-        alertBox.innerHTML = html`<div class="alert alert-danger">${error.message}</div>`;
-    }
+  try {
+    await fetchApi('/comments.php', {
+      method: 'POST',
+      body: JSON.stringify({
+        post_id: postId,
+        nickname,
+        content,
+      }),
+    });
+    // Reload page to show new comment
+    window.location.reload();
+  } catch (error) {
+    alertBox.innerHTML = html`<div class="alert alert-danger">${error.message}</div>`;
+  }
 }
-
-

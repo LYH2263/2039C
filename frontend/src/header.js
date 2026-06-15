@@ -1,7 +1,7 @@
 export function renderHeader(activeLink = '') {
-    const nav = document.createElement('nav');
-    nav.className = 'navbar navbar-expand-lg navbar-light bg-white mb-4 shadow-sm';
-    nav.innerHTML = `
+  const nav = document.createElement('nav');
+  nav.className = 'navbar navbar-expand-lg navbar-light bg-white mb-4 shadow-sm';
+  nav.innerHTML = `
         <div class="container">
             <a class="navbar-brand" href="/">极简论坛</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -16,5 +16,5 @@ export function renderHeader(activeLink = '') {
             </div>
         </div>
     `;
-    document.body.prepend(nav);
+  document.body.prepend(nav);
 }

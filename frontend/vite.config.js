@@ -1,7 +1,16 @@
-import { defineConfig } from 'vite'
-import { resolve } from 'path'
+import { defineConfig } from 'vite';
+import { resolve } from 'path';
 
 export default defineConfig({
+  server: {
+    port: 5173,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8000',
+        changeOrigin: true,
+      },
+    },
+  },
   build: {
     rollupOptions: {
       input: {
@@ -13,7 +22,7 @@ export default defineConfig({
         admin_posts: resolve(__dirname, 'admin/posts.html'),
         admin_comments: resolve(__dirname, 'admin/comments.html'),
         admin_edit: resolve(__dirname, 'admin/edit_post.html'),
-      }
-    }
-  }
-})
+      },
+    },
+  },
+});

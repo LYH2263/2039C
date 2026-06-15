@@ -1,9 +1,9 @@
 import { fetchApi } from './config.js';
 
-export function renderAdminHeader(activeLink = '') {
-    const nav = document.createElement('nav');
-    nav.className = 'navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4 py-3';
-    nav.innerHTML = `
+export function renderAdminHeader(_activeLink = '') {
+  const nav = document.createElement('nav');
+  nav.className = 'navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4 py-3';
+  nav.innerHTML = `
         <div class="container">
             <a class="navbar-brand d-flex align-items-center fw-bold text-primary" href="/admin/index.html">
                 <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">
@@ -33,15 +33,15 @@ export function renderAdminHeader(activeLink = '') {
             </div>
         </div>
     `;
-    document.body.prepend(nav);
+  document.body.prepend(nav);
 
-    document.getElementById('logout-btn').addEventListener('click', async (e) => {
-        e.preventDefault();
-        try {
-            await fetchApi('/logout.php');
-            window.location.href = '/admin/login.html';
-        } catch (error) {
-            console.error(error);
-        }
-    });
+  document.getElementById('logout-btn').addEventListener('click', async (e) => {
+    e.preventDefault();
+    try {
+      await fetchApi('/logout.php');
+      window.location.href = '/admin/login.html';
+    } catch (error) {
+      console.error(error);
+    }
+  });
 }

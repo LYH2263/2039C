@@ -42,19 +42,19 @@ app.innerHTML = `
 `;
 
 document.getElementById('post-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const title = document.getElementById('title').value.trim();
-    const author = document.getElementById('author').value.trim();
-    const content = document.getElementById('content').value.trim();
-    const alertBox = document.getElementById('alert-box');
+  e.preventDefault();
+  const title = document.getElementById('title').value.trim();
+  const author = document.getElementById('author').value.trim();
+  const content = document.getElementById('content').value.trim();
+  const alertBox = document.getElementById('alert-box');
 
-    try {
-        const data = await fetchApi('/posts.php', {
-            method: 'POST',
-            body: JSON.stringify({ title, author, content })
-        });
-        window.location.href = `/post.html?id=${data.id}`;
-    } catch (error) {
-        alertBox.innerHTML = html`<div class="alert alert-danger">${error.message}</div>`;
-    }
+  try {
+    const data = await fetchApi('/posts.php', {
+      method: 'POST',
+      body: JSON.stringify({ title, author, content }),
+    });
+    window.location.href = `/post.html?id=${data.id}`;
+  } catch (error) {
+    alertBox.innerHTML = html`<div class="alert alert-danger">${error.message}</div>`;
+  }
 });
